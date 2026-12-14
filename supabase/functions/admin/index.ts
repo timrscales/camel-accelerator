@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
           tid = t.id; teamId.set(team.toLowerCase(), tid);
         }
       }
-      const { data: existing } = await admin.from("members").select("user_id,team_id").eq("cohort_id", cohort).ilike("email", email).maybeSingle();
+      const { data: existing } = await admin.from("members").select("user_id,team_id").eq("cohort_id", cohort).eq("email", email).maybeSingle(); // emails are stored lowercase; eq avoids ilike treating _ as a wildcard
       if (existing) {
         if (role === "founder" && existing.team_id !== tid) {
           await admin.from("members").update({ team_id: tid, name: name || undefined }).eq("user_id", existing.user_id);
